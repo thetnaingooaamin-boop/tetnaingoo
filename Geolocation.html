@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Distance to Kasem Bundit Romklao Campus</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f9f9f9;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+    h1 {
+      color: #333;
+    }
+    button {
+      padding: 10px 20px;
+      background: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      margin-top: 20px;
+    }
+    button:hover {
+      background: #45a049;
+    }
+    .result {
+      margin-top: 20px;
+      font-size: 18px;
+      color: #222;
+      padding: 15px;
+      border-radius: 10px;
+      background: #fff;
+      box-shadow: 0px 3px 6px rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+<body>
+  <h1>Find Distance to Kasem Bundit (Romklao Campus)</h1>
+  <button onclick="getLocation()">Get My Distance</button>
+  <div class="result" id="result">Click the button to calculate...</div>
+
+  <script>
+    // Kasem Bundit Romklao Campus coordinates
+    const kasemLat = 13.7279;
+    const kasemLon = 100.7783;
+
+    function getLocation() {
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(showDistance, showError);
+      } else {
+        document.getElementById("result").innerText = "Geolocation is not supported by this browser.";
+      }
+    }
+
+    function showDistance(position) {
+      const userLat = position.coords.latitude;
+      const userLon = position.coords.longitude;
+
+      const distance = calculateDistance(userLat, userLon, kasemLat, kasemLon);
+
+      document.getElementById("result").innerHTML = `
+        📍 Your Location: (${userLat.toFixed(5)}, ${userLon.toFixed(5)})<br>
+        🎓 Kasem Bundit (Romklao Campus): (${kasemLat}, ${kasemLon})<br><br>
+        📏 Distance: <b>${distance.toFixed(2)} km</b>
+      `;
+    }
+
+    // Haversine formula
+    function calculateDistance(lat1, lon1, lat2, lon2) {
+      const R = 6371; // Radius of Earth in km
+      const dLat = deg2rad(lat2 - lat1);
+      const dLon = deg2rad(lon2 - lon1);
+      const a =
+        Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+        Math.cos(deg2rad(lat1)) * Math.cos(deg2rad(lat2)) *
+        Math.sin(dLon / 2) * Math.sin(dLon / 2);
+      const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+      return R * c;
+    }
+
+    function deg2rad(deg) {
+      return deg * (Math.PI / 180);
+    }
+
+    function showError(error) {
+      switch(error.code) {
+        case error.PERMISSION_DENIED:
+          document.getElementById("result").innerText = "❌ User denied the request for Geolocation.";
+          break;
+        case error.POSITION_UNAVAILABLE:
+          document.getElementById("result").innerText = "⚠️ Location information is unavailable.";
+          break;
+        case error.TIMEOUT:
+          document.getElementById("result").innerText = "⌛ The request to get user location timed out.";
+          break;
+        default:
+          document.getElementById("result").innerText = "❌ An unknown error occurred.";
+          break;
+      }
+    }
+  </script>
+</body>
+</html>

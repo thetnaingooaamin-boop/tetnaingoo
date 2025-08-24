@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Meter to Feet Converter</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #f3f4f6;
+      margin: 0;
+    }
+    .converter {
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      text-align: center;
+      width: 300px;
+    }
+    h1 {
+      font-size: 1.4rem;
+      margin-bottom: 15px;
+      color: #333;
+    }
+    input[type="number"] {
+      width: 90%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 1rem;
+    }
+    button {
+      padding: 10px 15px;
+      background: #3b82f6;
+      border: none;
+      border-radius: 6px;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #2563eb;
+    }
+    .result {
+      margin-top: 15px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      color: #111;
+      min-height: 24px; /* keeps the space fixed */
+    }
+  </style>
+</head>
+<body>
+  <div class="converter">
+    <h1>Meter to Feet Converter</h1>
+    <input id="meters" type="number" placeholder="Enter meters" />
+    <button onclick="convertToFeet()">Convert</button>
+    <div class="result" id="result">Result will appear here</div>
+  </div>
+
+  <script>
+    function convertToFeet() {
+      const meters = document.getElementById("meters").value;
+      const resultDiv = document.getElementById("result");
+      if (meters === "" || isNaN(meters)) {
+        resultDiv.textContent = "Please enter a valid number.";
+        return;
+      }
+      const feet = meters * 3.28084;
+      resultDiv.textContent = `${meters} meter(s) = ${feet.toFixed(2)} feet`;
+    }
+  </script>
+</body>
+</html>

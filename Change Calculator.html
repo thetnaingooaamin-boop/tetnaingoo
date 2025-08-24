@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Change Calculator (Baht)</title>
+  <style>
+  body {
+    font-family: Arial, sans-serif;
+    background: radial-gradient(circle at top, #0a1a2f, #0d1b2a);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #39ff14;  /* Neon Green text */
+  }
+
+  .container {
+    background: rgba(15, 30, 50, 0.85);
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 0 20px rgba(57, 255, 20, 0.4);
+    width: 300px;
+  }
+
+  h1 {
+    font-size: 20px;
+    margin-bottom: 20px;
+    text-shadow: 0 0 10px #39ff14;
+  }
+
+  .label {
+    margin-bottom: 10px;
+    font-size: 16px;
+    display: block;
+  }
+
+  input {
+    width: 80px;
+    text-align: center;
+    padding: 8px;
+    font-size: 16px;
+    border: none;
+    border-radius: 8px;
+    background: #1b2a41;
+    color: #fff;
+  }
+
+  button {
+    background: #39ff14;
+    color: #0d1b2a;
+    border: none;
+    padding: 10px 16px;
+    font-size: 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    box-shadow: 0 0 10px rgba(57, 255, 20, 0.7);
+    transition: 0.2s;
+  }
+
+  button:hover {
+    background: #32e010;
+    box-shadow: 0 0 15px rgba(57, 255, 20, 1);
+  }
+
+  .reset-btn {
+    background: transparent;
+    color: #39ff14;
+    border: 2px solid #39ff14;
+    margin-top: 12px;
+  }
+
+  .reset-btn:hover {
+    background: #39ff14;
+    color: #0d1b2a;
+  }
+
+  .result {
+    margin-top: 15px;
+    font-size: 18px;
+    color: #fff;
+  }
+</style>
+
+</head>
+<body>
+  <div class="container">
+    <h1>Change Calculator<br>(Baht)</h1>
+
+    <!-- Price -->
+    <div class="section">
+      <span class="label">Price</span>
+      <div class="input-group">
+        <button onclick="adjustValue('price', -1)">-</button>
+        <input type="number" id="price" value="0.00" step="1">
+        <button onclick="adjustValue('price', 1)">+</button>
+      </div>
+    </div>
+
+    <!-- Amount Paid -->
+    <div class="section">
+      <span class="label">Amount Paid</span>
+      <div class="input-group">
+        <button onclick="adjustValue('paid', -1)">-</button>
+        <input type="number" id="paid" value="0.00" step="1">
+        <button onclick="adjustValue('paid', 1)">+</button>
+      </div>
+    </div>
+
+    <!-- Buttons -->
+    <div class="section">
+      <button onclick="calculateChange()">Calculate</button>
+      <button class="reset-btn" onclick="resetForm()">Reset</button>
+    </div>
+
+    <!-- Result -->
+    <div id="result" class="result"></div>
+  </div>
+
+  <script>
+    function adjustValue(field, amount) {
+      let input = document.getElementById(field);
+      let current = parseFloat(input.value) || 0;
+      current += amount;
+      if (current < 0) current = 0; // prevent negative values
+      input.value = current.toFixed(2);
+    }
+
+    function calculateChange() {
+      let price = parseFloat(document.getElementById("price").value);
+      let paid = parseFloat(document.getElementById("paid").value);
+      let result = document.getElementById("result");
+
+      if (paid < price) {
+        result.innerHTML = "⚠️ Amount Paid is not enough!";
+      } else {
+        let change = paid - price;
+        result.innerHTML = `💰 Change: <b>${change.toFixed(2)} Baht</b>`;
+      }
+    }
+
+    function resetForm() {
+      document.getElementById("price").value = "0.00";
+      document.getElementById("paid").value = "0.00";
+      document.getElementById("result").innerHTML = "";
+    }
+  </script>
+</body>
+</html>

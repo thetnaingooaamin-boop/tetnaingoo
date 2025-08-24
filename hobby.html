@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Thet Naing Oo - Hobbies</title>
+    <style>
+      /* Hobby Section */
+      .hobby-section {
+        padding: 100px 2rem 2rem; /* top padding for spacing */
+        text-align: center;
+        background: #f0e6d2; /* khaki background */
+      }
+      .hobby-section h1 {
+        font-size: 2.5rem;
+        color: #8b6f3d;
+        margin-bottom: 2rem;
+      }
+      .hobby-container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 2rem;
+      }
+      .hobby-card {
+        background: #d6c79c;
+        border-radius: 15px;
+        width: 300px;
+        padding: 1rem;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        transition: transform 0.3s, box-shadow 0.3s;
+      }
+      .hobby-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+      }
+      .hobby-card img {
+        width: 100%;
+        height: 180px;
+        border-radius: 10px;
+        object-fit: cover;
+        margin-bottom: 1rem;
+      }
+      .hobby-card h3 {
+        color: #5a4b2b;
+        margin-bottom: 0.5rem;
+      }
+      .hobby-card p {
+        color: #3b2f1d;
+        font-size: 1rem;
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .hobby-container {
+          flex-direction: column;
+          align-items: center;
+        }
+      }
+    </style>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Hobby Section -->
+    <section class="hobby-section">
+      <h1>My Hobbies</h1>
+      <div class="hobby-container">
+        <div class="hobby-card">
+          <img src="reading.jpg" alt="Reading" />
+          <h3>Reading</h3>
+          <p>
+            I enjoy reading books, articles, and journals to expand my knowledge
+            and improve my skills.
+          </p>
+        </div>
+        <div class="hobby-card">
+          <img src="coding.jpg" alt="Coding" />
+          <h3>Coding</h3>
+          <p>
+            I love building websites, web apps, and experimenting with new
+            programming languages and frameworks.
+          </p>
+        </div>
+        <div class="hobby-card">
+          <img
+            src="Entrepreneurship.jpg"
+            alt="Entrepreneurship"
+          />
+          <h3>Entrepreneurship</h3>
+          <p>
+            I am passionate about creating new ideas, starting ventures, and
+            learning how to grow businesses.
+          </p>
+        </div>
+        <div class="hobby-card">
+          <img src="Business.png" alt="Business" />
+          <h3>Business</h3>
+          <p>
+            I enjoy studying business strategies, management, and market trends
+            to understand how successful companies operate.
+          </p>
+        </div>
+        <div class="hobby-card">
+          <img src="Cryptocurrency.jpg" alt="Cryptocurrency" />
+          <h3>Cryptocurrency</h3>
+          <p>
+            I am interested in blockchain, crypto markets, and decentralized
+            finance as an emerging technology.
+          </p>
+        </div>
+      </div>
+    </section>
+  </body>
+</html>
